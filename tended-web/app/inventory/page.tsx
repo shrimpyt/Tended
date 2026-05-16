@@ -659,8 +659,9 @@ export default function InventoryPage() {
 
             <form onSubmit={handleManualSubmit} className="flex flex-col gap-4">
               <div>
-                <label className="block text-sm font-medium mb-1 text-text-secondary">Name</label>
+                <label htmlFor="manual-item-name" className="block text-sm font-medium mb-1 text-text-secondary">Name</label>
                 <input
+                  id="manual-item-name"
                   required
                   type="text"
                   value={formData.name}
@@ -671,8 +672,9 @@ export default function InventoryPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-1 text-text-secondary">Category</label>
+                <label htmlFor="manual-item-category" className="block text-sm font-medium mb-1 text-text-secondary">Category</label>
                 <select
+                  id="manual-item-category"
                   required
                   value={formData.category || 'Kitchen'}
                   onChange={e => setFormData({...formData, category: e.target.value})}
@@ -686,8 +688,9 @@ export default function InventoryPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-1 text-text-secondary">Current Qty</label>
+                <label htmlFor="manual-item-qty" className="block text-sm font-medium mb-1 text-text-secondary">Current Qty</label>
                 <input
+                  id="manual-item-qty"
                   required
                   type="number"
                   min="0"
@@ -700,8 +703,9 @@ export default function InventoryPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium mb-1 text-text-secondary">Threshold (reorder at)</label>
+                  <label htmlFor="manual-item-threshold" className="block text-sm font-medium mb-1 text-text-secondary">Threshold (reorder at)</label>
                   <input
+                    id="manual-item-threshold"
                     required
                     type="number"
                     min="0"
@@ -712,8 +716,9 @@ export default function InventoryPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-1 text-text-secondary">Unit</label>
+                  <label htmlFor="manual-item-unit" className="block text-sm font-medium mb-1 text-text-secondary">Unit</label>
                   <input
+                    id="manual-item-unit"
                     required
                     type="text"
                     value={formData.unit || ''}
