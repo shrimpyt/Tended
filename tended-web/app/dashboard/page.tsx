@@ -608,6 +608,7 @@ export default function Dashboard() {
                               <tr key={item.id} className="border-b border-border/50 hover:bg-white/5 transition-colors group">
                                  <td className="py-3 pr-4">
                                     <input
+                                       aria-label={`Edit name for ${item.name}`}
                                        defaultValue={item.name}
                                        onBlur={(e) => {
                                          if (e.target.value !== item.name) {
@@ -619,6 +620,7 @@ export default function Dashboard() {
                                  </td>
                                  <td className="py-3 pr-4">
                                     <select
+                                       aria-label={`Edit category for ${item.name}`}
                                        defaultValue={item.category || 'Kitchen'}
                                        onChange={(e) => {
                                          if (e.target.value !== item.category) {
@@ -636,6 +638,7 @@ export default function Dashboard() {
                                  <td className="py-3 pr-4">
                                     <div className="flex items-center">
                                       <input
+                                        aria-label={`Edit quantity for ${item.name}`}
                                         type="number"
                                         min="0"
                                         step="0.1"
@@ -653,6 +656,7 @@ export default function Dashboard() {
                                  </td>
                                  <td className="py-3">
                                     <input
+                                      aria-label={`Edit threshold for ${item.name}`}
                                       type="number"
                                       min="0"
                                       step="0.1"
@@ -724,8 +728,9 @@ export default function Dashboard() {
 
                  <form onSubmit={handleModalSubmit} className="flex flex-col gap-4">
                     <div>
-                       <label className="block text-sm font-medium mb-1 text-text-secondary">Name</label>
+                       <label htmlFor="scanned-item-name" className="block text-sm font-medium mb-1 text-text-secondary">Name</label>
                        <input
+                          id="scanned-item-name"
                           required
                           type="text"
                           value={itemName}
@@ -736,8 +741,9 @@ export default function Dashboard() {
                     </div>
 
                     <div>
-                       <label className="block text-sm font-medium mb-1 text-text-secondary">Category</label>
+                       <label htmlFor="scanned-item-category" className="block text-sm font-medium mb-1 text-text-secondary">Category</label>
                        <select
+                          id="scanned-item-category"
                           required
                           value={itemCategory}
                           onChange={e => setItemCategory(e.target.value)}
