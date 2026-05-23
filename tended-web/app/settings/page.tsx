@@ -379,6 +379,7 @@ export default function SettingsPage() {
                             return (
                               <button
                                 key={cat}
+                                aria-pressed={allowed}
                                 onClick={() => toggleMemberCategory(member, cat)}
                                 disabled={isUpdating}
                                 className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors disabled:opacity-50 ${
