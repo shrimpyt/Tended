@@ -368,6 +368,7 @@ export default function BarcodeScanModal({ visible, onScan, onManualEntry, onClo
                 {categorySuggestions.map(chip => (
                   <button
                     key={chip}
+                    aria-pressed={step === 'confirm' ? draft?.category === chip : manualCategory === chip}
                     onClick={() => step === 'confirm' ? setDraft(d => d ? { ...d, category: chip } : d) : setManualCategory(chip)}
                     className="px-2.5 py-1 rounded-full text-xs border border-border text-text-secondary hover:text-foreground hover:border-primary-blue transition-colors"
                   >
