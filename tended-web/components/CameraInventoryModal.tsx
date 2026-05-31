@@ -167,8 +167,9 @@ export default function CameraInventoryModal({ visible, householdId, onClose }: 
               onChange={handleFileChange}
             />
             <button
+              type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="w-full py-3 rounded-xl bg-primary-blue text-white font-semibold text-sm hover:bg-primary-blue/90 transition-colors"
+              className="w-full py-3 rounded-xl bg-primary-blue text-white font-semibold text-sm hover:bg-primary-blue/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               Take Photo
             </button>
@@ -179,12 +180,13 @@ export default function CameraInventoryModal({ visible, householdId, onClose }: 
               className="hidden"
               onChange={handleFileChange}
             />
-            <label
-              htmlFor="camera-gallery-input"
-              className="w-full py-3 rounded-xl bg-surface-elevated border border-border text-foreground font-medium text-sm text-center cursor-pointer hover:bg-white/5 transition-colors"
+            <button
+              type="button"
+              onClick={() => document.getElementById('camera-gallery-input')?.click()}
+              className="w-full py-3 rounded-xl bg-surface-elevated border border-border text-foreground font-medium text-sm text-center cursor-pointer hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               Choose from Library
-            </label>
+            </button>
             <p className="text-xs text-text-secondary text-center">💡 Works best with good lighting and items visible</p>
           </div>
         )}
