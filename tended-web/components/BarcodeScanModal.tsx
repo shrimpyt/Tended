@@ -341,8 +341,9 @@ export default function BarcodeScanModal({ visible, onScan, onManualEntry, onClo
                   Product not found in database. Enter the details manually.
                 </div>
                 <div className="flex flex-col gap-1">
-                  <label className="text-xs font-medium text-text-secondary uppercase tracking-wider">Item name</label>
+                  <label htmlFor="manual-name" className="text-xs font-medium text-text-secondary uppercase tracking-wider">Item name</label>
                   <input
+                    id="manual-name"
                     autoFocus
                     value={manualName}
                     onChange={e => setManualName(e.target.value)}
@@ -355,10 +356,11 @@ export default function BarcodeScanModal({ visible, onScan, onManualEntry, onClo
 
             {/* Category */}
             <div className="flex flex-col gap-2">
-              <label className="text-xs font-medium text-text-secondary uppercase tracking-wider">
+              <label htmlFor="category" className="text-xs font-medium text-text-secondary uppercase tracking-wider">
                 Category <span className="normal-case font-normal">(optional)</span>
               </label>
               <input
+                id="category"
                 value={step === 'confirm' ? draft?.category ?? '' : manualCategory}
                 onChange={e => step === 'confirm' ? setDraft(d => d ? { ...d, category: e.target.value } : d) : setManualCategory(e.target.value)}
                 placeholder="e.g. Kitchen, Pantry…"
@@ -379,11 +381,11 @@ export default function BarcodeScanModal({ visible, onScan, onManualEntry, onClo
 
             {/* Quantity */}
             <div className="flex flex-col gap-2">
-              <label className="text-xs font-medium text-text-secondary uppercase tracking-wider">Quantity</label>
               <div className="flex items-center gap-2">
                 <div className="flex-1">
-                  <p className="text-xs text-text-secondary mb-1">Current{unitLabel}</p>
+                  <label htmlFor="quantity" className="text-xs font-medium text-text-secondary uppercase tracking-wider block mb-1">Current Quantity{unitLabel}</label>
                   <input
+                    id="quantity"
                     type="number"
                     value={quantity}
                     onChange={e => setQuantity(e.target.value)}
@@ -392,8 +394,9 @@ export default function BarcodeScanModal({ visible, onScan, onManualEntry, onClo
                 </div>
                 <span className="text-text-secondary text-lg pt-5">/</span>
                 <div className="flex-1">
-                  <p className="text-xs text-text-secondary mb-1">Max{unitLabel}</p>
+                  <label htmlFor="max-quantity" className="text-xs font-medium text-text-secondary uppercase tracking-wider block mb-1">Max Quantity{unitLabel}</label>
                   <input
+                    id="max-quantity"
                     type="number"
                     value={maxQuantity}
                     onChange={e => setMaxQuantity(e.target.value)}
@@ -404,8 +407,9 @@ export default function BarcodeScanModal({ visible, onScan, onManualEntry, onClo
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-medium text-text-secondary uppercase tracking-wider">Reorder when below{unitLabel}</label>
+              <label htmlFor="threshold" className="text-xs font-medium text-text-secondary uppercase tracking-wider">Reorder when below{unitLabel}</label>
               <input
+                id="threshold"
                 type="number"
                 value={threshold}
                 onChange={e => setThreshold(e.target.value)}
