@@ -14,3 +14,7 @@
 ## 2026-04-12 - Accessibility of dynamic modal interactive components
 **Learning:** Interactive elements such as custom toggle switches, quantity adjustment (+/-) buttons, and category chips within dynamic modals often miss ARIA roles/labels and distinct keyboard focus states, hindering accessibility for keyboard and screen-reader users.
 **Action:** Always verify that interactive items in modal lists (like restock toggles or amount steppers) have their corresponding `role`, `aria-checked`, `aria-label` attributes and utilize `focus-visible` utility classes for clear visual keyboard navigation.
+
+## 2026-04-13 - Hidden File Input Accessibility
+**Learning:** Wrapping hidden `<input type="file">` elements with `<label>` tags makes the file picker inaccessible to keyboard-only and screen reader users because hidden inputs do not receive focus and labels themselves are not natively focusable elements.
+**Action:** Replace non-focusable `<label>` wrappers around hidden file inputs with `<button type="button">` elements that programmatically trigger the input click via a React ref. Ensure these buttons include proper `focus-visible` styles for clear keyboard navigation states.
