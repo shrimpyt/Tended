@@ -365,15 +365,23 @@ export default function BarcodeScanModal({ visible, onScan, onManualEntry, onClo
                 className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-primary-blue"
               />
               <div className="flex flex-wrap gap-1.5">
-                {categorySuggestions.map(chip => (
-                  <button
-                    key={chip}
-                    onClick={() => step === 'confirm' ? setDraft(d => d ? { ...d, category: chip } : d) : setManualCategory(chip)}
-                    className="px-2.5 py-1 rounded-full text-xs border border-border text-text-secondary hover:text-foreground hover:border-primary-blue transition-colors"
-                  >
-                    {chip}
-                  </button>
-                ))}
+                {categorySuggestions.map(chip => {
+                  const isSelected = step === 'confirm' ? draft?.category === chip : manualCategory === chip;
+                  return (
+                    <button
+                      key={chip}
+                      onClick={() => step === 'confirm' ? setDraft(d => d ? { ...d, category: chip } : d) : setManualCategory(chip)}
+                      aria-pressed={isSelected}
+                      className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${
+                        isSelected
+                          ? 'bg-primary-blue border-primary-blue text-white'
+                          : 'border-border text-text-secondary hover:text-foreground hover:border-primary-blue bg-transparent'
+                      }`}
+                    >
+                      {chip}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

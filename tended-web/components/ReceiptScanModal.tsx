@@ -249,6 +249,7 @@ export default function ReceiptScanModal({ visible, householdId, onClose }: Prop
                       <button
                         key={cat}
                         onClick={() => handleUpdateItem(index, 'category', cat)}
+                        aria-pressed={li.category === cat}
                         className={`px-2 py-0.5 rounded-full text-xs border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue ${
                           li.category === cat
                             ? 'bg-primary-blue border-primary-blue text-white'
