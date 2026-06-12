@@ -237,6 +237,7 @@ export default function CameraInventoryModal({ visible, householdId, onClose }: 
                         <button
                           key={cat}
                           onClick={() => updateItem(idx, 'category', cat)}
+                          aria-pressed={item.category === cat}
                           className={`px-2.5 py-1 rounded-full text-xs border transition-colors ${
                             item.category === cat
                               ? 'bg-primary-blue border-primary-blue text-white'

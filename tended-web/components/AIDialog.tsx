@@ -141,6 +141,7 @@ export default function AIDialog({ open, onClose, onTriggerScanner }: AIDialogPr
                 <button
                   key={m}
                   onClick={() => setMode(m)}
+                  aria-pressed={mode === m}
                   className={clsx(
                     'px-3 py-1 rounded-full font-medium capitalize transition-all duration-150',
                     mode === m ? 'bg-blue text-white' : 'text-text-secondary hover:text-foreground'
