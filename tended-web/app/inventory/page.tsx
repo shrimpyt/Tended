@@ -466,11 +466,11 @@ export default function InventoryPage() {
           <div className="font-bold text-xl text-text-primary tracking-tight">Inventory</div>
         </div>
         <div className="flex items-center gap-2">
-          <motion.button whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.02 }} onClick={openManualAdd} className="flex items-center gap-2 px-3 py-1.5 bg-surface border border-border text-text-primary rounded-md text-sm font-medium hover:bg-white/5 transition-colors">
+          <motion.button aria-label="Add Item" whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.02 }} onClick={openManualAdd} className="flex items-center gap-2 px-3 py-1.5 bg-surface border border-border text-text-primary rounded-md text-sm font-medium hover:bg-white/5 transition-colors focus-visible:ring-2 focus-visible:outline-none">
             <Plus size={16} />
             <span className="hidden sm:inline">Add Item</span>
           </motion.button>
-          <motion.button whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.02 }} onClick={() => setAiOpen(true)} className="flex items-center gap-2 px-3 py-1.5 bg-primary-blue text-white rounded-md text-sm font-medium hover:bg-primary-blue/90 transition-colors">
+          <motion.button aria-label="Quick Capture" whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.02 }} onClick={() => setAiOpen(true)} className="flex items-center gap-2 px-3 py-1.5 bg-primary-blue text-white rounded-md text-sm font-medium hover:bg-primary-blue/90 transition-colors focus-visible:ring-2 focus-visible:outline-none">
             <Zap size={16} />
             <span className="hidden sm:inline">Quick Capture</span>
           </motion.button>
