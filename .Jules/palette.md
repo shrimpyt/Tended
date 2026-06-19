@@ -14,3 +14,6 @@
 ## 2026-04-12 - Accessibility of dynamic modal interactive components
 **Learning:** Interactive elements such as custom toggle switches, quantity adjustment (+/-) buttons, and category chips within dynamic modals often miss ARIA roles/labels and distinct keyboard focus states, hindering accessibility for keyboard and screen-reader users.
 **Action:** Always verify that interactive items in modal lists (like restock toggles or amount steppers) have their corresponding `role`, `aria-checked`, `aria-label` attributes and utilize `focus-visible` utility classes for clear visual keyboard navigation.
+## 2024-05-24 - Accessible custom toggle chips
+**Learning:** Custom interactive elements used as toggle chips (like dietary preferences and category selections) lack native state communication for screen readers and must explicitly implement `aria-pressed` to convey their active state. Furthermore, all custom interactive buttons require visible focus rings (`focus-visible:ring-2`) to ensure keyboard navigability.
+**Action:** When creating or modifying toggle chips or interactive elements, always ensure `aria-pressed={isActive}` is applied and standard Tailwind focus states are implemented.

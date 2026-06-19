@@ -1,0 +1,26 @@
+
+> tended-web@0.1.0 dev /app/tended-web
+> next dev --webpack
+
+▲ Next.js 16.2.3 (webpack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+✓ Ready in 584ms
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /app/pnpm-lock.yaml as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles:
+   * /app/tended-web/pnpm-lock.yaml
+
+ ○ (pwa) PWA support is disabled.
+
+○ Compiling /settings ...
+ GET /settings 200 in 9.7s (next.js: 9.2s, application-code: 467ms)
+ GET / 200 in 1576ms (next.js: 1481ms, application-code: 95ms)
+ GET / 200 in 81ms (next.js: 5ms, application-code: 77ms)
+ GET / 200 in 362ms (next.js: 10ms, application-code: 352ms)
+ GET /settings 200 in 116ms (next.js: 22ms, application-code: 93ms)
+ GET / 200 in 37ms (next.js: 5ms, application-code: 33ms)
+ GET /settings 200 in 89ms (next.js: 6ms, application-code: 83ms)
+ GET / 200 in 57ms (next.js: 4ms, application-code: 54ms)
