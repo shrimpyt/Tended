@@ -14,3 +14,7 @@
 ## 2026-04-12 - Accessibility of dynamic modal interactive components
 **Learning:** Interactive elements such as custom toggle switches, quantity adjustment (+/-) buttons, and category chips within dynamic modals often miss ARIA roles/labels and distinct keyboard focus states, hindering accessibility for keyboard and screen-reader users.
 **Action:** Always verify that interactive items in modal lists (like restock toggles or amount steppers) have their corresponding `role`, `aria-checked`, `aria-label` attributes and utilize `focus-visible` utility classes for clear visual keyboard navigation.
+
+## 2026-04-12 - Programmatic Label Association
+**Learning:** Form `<label>` elements without `htmlFor` attributes are disconnected from their `<input>` fields, breaking screen reader functionality and decreasing click target sizes.
+**Action:** Always associate labels with their inputs by ensuring `<label htmlFor="foo">` matches `<input id="foo">`. This is especially crucial on core authentication and settings forms.

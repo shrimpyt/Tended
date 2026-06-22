@@ -62,8 +62,9 @@ export default function SignUpPage() {
 
         <form onSubmit={handleSignUp} className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-text-primary mb-1">Display Name</label>
+            <label htmlFor="displayName" className="block text-sm font-medium text-text-primary mb-1">Display Name</label>
             <input
+              id="displayName"
               type="text"
               placeholder="e.g. John Doe"
               value={displayName}
@@ -74,8 +75,9 @@ export default function SignUpPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-text-primary mb-1">Email</label>
+            <label htmlFor="email" className="block text-sm font-medium text-text-primary mb-1">Email</label>
             <input
+              id="email"
               type="email"
               placeholder="you@example.com"
               value={email}
@@ -86,8 +88,9 @@ export default function SignUpPage() {
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-text-primary mb-1">Password</label>
+            <label htmlFor="password" className="block text-sm font-medium text-text-primary mb-1">Password</label>
             <input
+              id="password"
               type="password"
               placeholder="••••••••"
               value={password}
