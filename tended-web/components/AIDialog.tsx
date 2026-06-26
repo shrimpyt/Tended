@@ -139,6 +139,7 @@ export default function AIDialog({ open, onClose, onTriggerScanner }: AIDialogPr
             <div className="flex items-center gap-0.5 rounded-full p-0.5 text-xs bg-white/5 border border-white/5">
               {(['scanner', 'chat'] as Mode[]).map(m => (
                 <button
+                  type="button"
                   key={m}
                   onClick={() => setMode(m)}
                   className={clsx(
@@ -151,7 +152,7 @@ export default function AIDialog({ open, onClose, onTriggerScanner }: AIDialogPr
               ))}
             </div>
 
-            <button onClick={onClose} aria-label="Close AI Assistant" className="text-text-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue rounded-md">
+            <button type="button" onClick={onClose} aria-label="Close AI Assistant" className="text-text-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue rounded-md">
               <X size={18} />
             </button>
           </div>
@@ -163,6 +164,7 @@ export default function AIDialog({ open, onClose, onTriggerScanner }: AIDialogPr
             <p className="text-xs text-text-secondary text-center pb-1">Choose how to add inventory</p>
             {SCANNER_ACTIONS.map(({ icon: Icon, label, description, color, bg }, idx) => (
               <button
+                type="button"
                 key={label}
                 onClick={MODAL_OPENERS[idx]}
                 className="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-white/5 transition-all text-left group"
@@ -201,7 +203,7 @@ export default function AIDialog({ open, onClose, onTriggerScanner }: AIDialogPr
                   placeholder="Ask Tend anything..."
                   className="flex-1 bg-transparent border-none outline-none text-sm text-foreground placeholder:text-text-secondary"
                 />
-                <button onClick={handleSend} aria-label="Send message" disabled={!input.trim()} className="text-blue disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue rounded-md">
+                <button type="button" onClick={handleSend} aria-label="Send message" disabled={!input.trim()} className="text-blue disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue rounded-md">
                   <Send size={18} />
                 </button>
               </div>
