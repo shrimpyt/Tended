@@ -186,7 +186,7 @@ export default function SettingsPage() {
     <div className="flex flex-col min-h-screen bg-background">
       {/* Header */}
       <header className="bg-surface-elevated border-b border-border px-6 py-4 flex items-center gap-4 sticky top-0 z-10">
-        <button onClick={() => router.back()} className="text-primary-blue hover:underline text-sm font-medium">
+        <button type="button" onClick={() => router.back()} className="text-primary-blue hover:underline text-sm font-medium">
           ← Back
         </button>
         <h1 className="font-bold text-xl text-text-primary tracking-tight">Settings</h1>
@@ -208,6 +208,7 @@ export default function SettingsPage() {
                   className="flex-1 px-3 py-2 bg-background border border-border rounded-lg text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary-blue/30 focus:border-primary-blue"
                 />
                 <button
+                  type="button"
                   onClick={handleSaveName}
                   disabled={savingName}
                   className="px-4 py-2 bg-primary-blue text-white rounded-lg text-sm font-medium hover:opacity-90 disabled:opacity-50"
@@ -227,6 +228,7 @@ export default function SettingsPage() {
                   const active = dietary.includes(opt);
                   return (
                     <button
+                      type="button"
                       key={opt}
                       onClick={() => setDietary(prev => active ? prev.filter(d => d !== opt) : [...prev, opt])}
                       className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
@@ -241,6 +243,7 @@ export default function SettingsPage() {
                 })}
               </div>
               <button
+                type="button"
                 onClick={handleSaveDietary}
                 disabled={savingDietary}
                 className="text-sm text-primary-blue font-medium hover:underline disabled:opacity-50"
@@ -296,6 +299,7 @@ export default function SettingsPage() {
               <div className="flex items-center justify-between">
                 <span className="text-3xl font-semibold tracking-[0.3em] text-text-primary">{inviteCode}</span>
                 <button
+                  type="button"
                   onClick={() => navigator.clipboard.writeText(inviteCode)}
                   className="px-3 py-1.5 border border-primary-blue text-primary-blue rounded-lg text-xs font-medium hover:bg-primary-blue/10 transition-colors"
                 >
@@ -378,6 +382,7 @@ export default function SettingsPage() {
                               member.restricted_categories.includes(cat);
                             return (
                               <button
+                                type="button"
                                 key={cat}
                                 onClick={() => toggleMemberCategory(member, cat)}
                                 disabled={isUpdating}
@@ -407,6 +412,7 @@ export default function SettingsPage() {
           <p className="text-xs font-semibold uppercase tracking-widest text-text-secondary">App & Devices</p>
           <div className="bg-surface-elevated border border-border rounded-2xl p-4">
             <button
+              type="button"
               onClick={() => router.push('/tutorial')}
               className="w-full flex items-center justify-between text-left py-2 text-sm font-medium text-text-primary hover:text-primary-blue transition-colors"
             >
@@ -418,6 +424,7 @@ export default function SettingsPage() {
 
         {/* ── SIGN OUT ── */}
         <button
+          type="button"
           onClick={handleSignOut}
           disabled={signingOut}
           className="w-full py-3 border border-red rounded-xl text-red font-medium hover:bg-red/5 disabled:opacity-50 transition-colors"

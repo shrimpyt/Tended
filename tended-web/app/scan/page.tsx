@@ -63,7 +63,7 @@ export default function ScanPage() {
   return (
     <div className="flex flex-col h-screen bg-black relative">
       <header className="absolute top-0 w-full z-10 flex justify-between p-4 bg-gradient-to-b from-black/50 to-transparent">
-        <button onClick={() => router.back()} className="text-white">
+        <button type="button" onClick={() => router.back()} className="text-white">
           Cancel
         </button>
         <div className="text-white font-bold">Scan Barcode</div>
