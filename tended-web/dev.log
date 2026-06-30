@@ -1,0 +1,28 @@
+
+> tended-web@0.1.0 dev /app/tended-web
+> next dev --webpack
+
+▲ Next.js 16.2.3 (webpack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+✓ Ready in 540ms
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /app/pnpm-lock.yaml as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles:
+   * /app/tended-web/pnpm-lock.yaml
+
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+ ○ (pwa) PWA support is disabled.
+
+○ Compiling / ...
+ GET / 200 in 9.3s (next.js: 8.9s, application-code: 414ms)
+ GET /sign-in 200 in 1472ms (next.js: 1205ms, application-code: 268ms)
+ GET /onboarding 200 in 960ms (next.js: 736ms, application-code: 224ms)
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET / 200 in 48ms (next.js: 17ms, application-code: 31ms)

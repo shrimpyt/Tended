@@ -34,7 +34,10 @@ export default function OnboardingPage() {
   const handleFinish = async () => {
     if (!profile) return;
     setFinishing(true);
-    await supabase.from('profiles').update({ has_onboarded: true }).eq('id', profile.id);
+    await supabase
+      .from('profiles')
+      .update({ has_onboarded: true })
+      .eq('id', profile.id);
     await fetchProfile();
   };
 
@@ -49,7 +52,9 @@ export default function OnboardingPage() {
         {/* Content */}
         <div className="space-y-3">
           <h1 className="text-2xl font-bold text-text-primary">{title}</h1>
-          <p className="text-text-secondary text-base leading-relaxed">{desc}</p>
+          <p className="text-text-secondary text-base leading-relaxed">
+            {desc}
+          </p>
         </div>
 
         {/* Progress dots */}
@@ -69,7 +74,7 @@ export default function OnboardingPage() {
           {step > 0 && (
             <button
               onClick={() => setStep(s => s - 1)}
-              className="flex-1 py-3 rounded-xl border border-border text-text-secondary font-medium hover:text-text-primary hover:border-text-secondary transition-colors"
+              className="flex-1 py-3 rounded-xl border border-border text-text-secondary font-medium hover:text-text-primary hover:border-text-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               Back
             </button>
@@ -77,7 +82,7 @@ export default function OnboardingPage() {
           <button
             onClick={isLast ? handleFinish : () => setStep(s => s + 1)}
             disabled={finishing}
-            className="flex-1 py-3 bg-primary-blue text-white rounded-xl font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
+            className="flex-1 py-3 bg-primary-blue text-white rounded-xl font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             {finishing ? 'Starting...' : isLast ? 'Get started' : 'Next'}
           </button>

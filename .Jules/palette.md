@@ -14,3 +14,6 @@
 ## 2026-04-12 - Accessibility of dynamic modal interactive components
 **Learning:** Interactive elements such as custom toggle switches, quantity adjustment (+/-) buttons, and category chips within dynamic modals often miss ARIA roles/labels and distinct keyboard focus states, hindering accessibility for keyboard and screen-reader users.
 **Action:** Always verify that interactive items in modal lists (like restock toggles or amount steppers) have their corresponding `role`, `aria-checked`, `aria-label` attributes and utilize `focus-visible` utility classes for clear visual keyboard navigation.
+## 2024-05-24 - Focus States on Auth/Onboarding Pages
+**Learning:** Many buttons on the authentication and onboarding pages lacked proper `focus-visible` states, making keyboard navigation difficult for screen reader users and power users.
+**Action:** Always ensure that interactive elements, especially primary action buttons like 'Sign In' or 'Next', have explicit focus states using Tailwind's `focus-visible:ring-2` utilities to ensure accessibility.
