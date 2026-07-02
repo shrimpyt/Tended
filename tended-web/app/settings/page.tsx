@@ -200,9 +200,10 @@ export default function SettingsPage() {
           <div className="bg-surface-elevated border border-border rounded-2xl divide-y divide-border overflow-hidden">
             {/* Display name */}
             <div className="p-4 space-y-3">
-              <label className="block text-sm font-medium text-text-primary">Display name</label>
+              <label htmlFor="display-name" className="block text-sm font-medium text-text-primary">Display name</label>
               <div className="flex gap-2">
                 <input
+                  id="display-name"
                   value={displayName}
                   onChange={e => { setDisplayName(e.target.value); setNameError(null); setNameSuccess(false); }}
                   className="flex-1 px-3 py-2 bg-background border border-border rounded-lg text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary-blue/30 focus:border-primary-blue"
@@ -228,8 +229,9 @@ export default function SettingsPage() {
                   return (
                     <button
                       key={opt}
+                      aria-pressed={active}
                       onClick={() => setDietary(prev => active ? prev.filter(d => d !== opt) : [...prev, opt])}
-                      className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors focus-visible:ring-2 focus-visible:outline-none ${
                         active
                           ? 'border-primary-blue bg-primary-blue/10 text-primary-blue'
                           : 'border-border text-text-secondary hover:border-text-secondary'
@@ -256,8 +258,9 @@ export default function SettingsPage() {
           <p className="text-xs font-semibold uppercase tracking-widest text-text-secondary">Security</p>
           <div className="bg-surface-elevated border border-border rounded-2xl p-4">
             <form onSubmit={handleChangePassword} className="space-y-3">
-              <label className="block text-sm font-medium text-text-primary">Change password</label>
+              <label htmlFor="new-password" className="block text-sm font-medium text-text-primary">Change password</label>
               <input
+                id="new-password"
                 type="password"
                 placeholder="New password"
                 value={newPassword}
@@ -265,7 +268,9 @@ export default function SettingsPage() {
                 autoComplete="new-password"
                 className="w-full px-3 py-2 bg-background border border-border rounded-lg text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary-blue/30 focus:border-primary-blue"
               />
+              <label htmlFor="confirm-password" className="sr-only">Confirm new password</label>
               <input
+                id="confirm-password"
                 type="password"
                 placeholder="Confirm new password"
                 value={confirmPassword}
@@ -379,9 +384,10 @@ export default function SettingsPage() {
                             return (
                               <button
                                 key={cat}
+                                aria-pressed={allowed}
                                 onClick={() => toggleMemberCategory(member, cat)}
                                 disabled={isUpdating}
-                                className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors disabled:opacity-50 ${
+                                className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:opacity-50 ${
                                   allowed
                                     ? 'border-primary-blue bg-primary-blue/10 text-primary-blue'
                                     : 'border-border text-text-secondary'
