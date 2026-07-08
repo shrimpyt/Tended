@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import Image from 'next/image';
 
 import { useAuthStore } from '../store/authStore';
@@ -41,6 +41,9 @@ async function compressImageToBase64(file: File): Promise<{ base64: string, prev
 }
 
 export default function ReceiptScanModal({ visible, householdId, onClose }: Props) {
+  const cameraInputRef = useRef<HTMLInputElement>(null);
+  const galleryInputRef = useRef<HTMLInputElement>(null);
+
   const { profile } = useAuthStore();
   const { mutateAsync: addEntry } = useAddSpendingEntry();
   const { mutateAsync: restockFromReceipt } = useRestockFromReceipt();
@@ -187,14 +190,22 @@ export default function ReceiptScanModal({ visible, householdId, onClose }: Prop
             {errorMsg && (
               <div className="w-full px-4 py-3 rounded-lg bg-red/10 border border-red/30 text-sm text-red">{errorMsg}</div>
             )}
-            <label className="w-full py-3 rounded-xl bg-primary-blue text-white font-semibold text-sm text-center cursor-pointer hover:bg-primary-blue/90 transition-colors">
+            <button
+              type="button"
+              onClick={() => cameraInputRef.current?.click()}
+              className="w-full py-3 rounded-xl bg-primary-blue text-white font-semibold text-sm text-center cursor-pointer hover:bg-primary-blue/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
               Take Photo
-              <input type="file" accept="image/*" capture="environment" className="hidden" onChange={handleFileChange} />
-            </label>
-            <label className="w-full py-3 rounded-xl bg-surface-elevated border border-border text-foreground font-medium text-sm text-center cursor-pointer hover:bg-white/5 transition-colors">
+            </button>
+            <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={handleFileChange} />
+            <button
+              type="button"
+              onClick={() => galleryInputRef.current?.click()}
+              className="w-full py-3 rounded-xl bg-surface-elevated border border-border text-foreground font-medium text-sm text-center cursor-pointer hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
               Choose from Library
-              <input type="file" accept="image/*" className="hidden" onChange={handleFileChange} />
-            </label>
+            </button>
+            <input ref={galleryInputRef} type="file" accept="image/*" className="hidden" onChange={handleFileChange} />
           </div>
         )}
 
