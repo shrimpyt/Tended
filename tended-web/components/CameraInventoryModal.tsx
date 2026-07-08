@@ -39,6 +39,7 @@ export default function CameraInventoryModal({ visible, householdId, onClose }: 
   const { data: items = [] } = useInventory(householdId);
   const { mutateAsync: addItem } = useAddInventoryItem();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const galleryInputRef = useRef<HTMLInputElement>(null);
 
   const [step, setStep] = useState<Step>('pick');
   const [photoDataUrl, setPhotoDataUrl] = useState<string | null>(null);
@@ -167,24 +168,26 @@ export default function CameraInventoryModal({ visible, householdId, onClose }: 
               onChange={handleFileChange}
             />
             <button
+              type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="w-full py-3 rounded-xl bg-primary-blue text-white font-semibold text-sm hover:bg-primary-blue/90 transition-colors"
+              className="w-full py-3 rounded-xl bg-primary-blue text-white font-semibold text-sm hover:bg-primary-blue/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               Take Photo
             </button>
+            <button
+              type="button"
+              onClick={() => galleryInputRef.current?.click()}
+              className="w-full py-3 rounded-xl bg-surface-elevated border border-border text-foreground font-medium text-sm text-center cursor-pointer hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-blue focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Choose from Library
+            </button>
             <input
+              ref={galleryInputRef}
               type="file"
               accept="image/*"
-              id="camera-gallery-input"
               className="hidden"
               onChange={handleFileChange}
             />
-            <label
-              htmlFor="camera-gallery-input"
-              className="w-full py-3 rounded-xl bg-surface-elevated border border-border text-foreground font-medium text-sm text-center cursor-pointer hover:bg-white/5 transition-colors"
-            >
-              Choose from Library
-            </label>
             <p className="text-xs text-text-secondary text-center">💡 Works best with good lighting and items visible</p>
           </div>
         )}
